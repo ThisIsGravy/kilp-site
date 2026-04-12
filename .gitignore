@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+
+# Documents & data
+*.docx
+*.pdf
+*.xlsx
+*.pptx
+*.db
+*.csv
+
+# Build artifacts & caches
+__pycache__/
+*.tmp
+node_modules/
+dist/
+
+# Project directories
+tenants/
+outputs/
+
+# Environment
+.env
+.env.*

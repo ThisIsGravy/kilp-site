@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1200" viewBox="0 0 1400 1200">
+  <defs>
+    <style>
+      .mod { fill: #F5F5F5; stroke: #000; stroke-width: 1.5; }
+      .ext { fill: #FFFFFF; stroke: #000; stroke-width: 1.5; }
+      .failbox { fill: #FFFFFF; stroke: #000; stroke-width: 2; stroke-dasharray: 6,4; }
+      .lbl { font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-anchor: middle; }
+      .sub { font-family: Arial, sans-serif; font-size: 12px; text-anchor: middle; fill: #555; }
+      .ref { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; text-anchor: middle; }
+      .note { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; fill: #666; font-style: italic; }
+      .arr { stroke: #000; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+      .dash { stroke: #000; stroke-width: 1.5; fill: none; stroke-dasharray: 8,5; marker-end: url(#ah); }
+      .bound { stroke: #000; stroke-width: 2.5; stroke-dasharray: 10,7; fill: none; }
+      .fig { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+    </style>
+    <marker id="ah" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- System boundary -->
+  <rect class="bound" x="50" y="40" width="1300" height="1080" rx="10"/>
+  <text class="ref" x="1330" y="65">100</text>
+  <text class="sub" x="700" y="70" font-size="13">Compliance Interception System (Middleware Layer)</text>
+
+  <!-- === ROW 1: Client Application === -->
+  <rect class="ext" x="100" y="100" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="220" y="138">Client Application</text>
+  <text class="ref" x="220" y="160">101</text>
+
+  <!-- Arrow: Client -> API Gateway -->
+  <line class="arr" x1="220" y1="180" x2="220" y2="240"/>
+  <!-- Cross-reference annotation to FIG. 3 deployment patterns -->
+  <rect x="345" y="160" width="200" height="36" rx="4" ry="4" fill="#FFFFFF" stroke="#000" stroke-width="1" stroke-dasharray="4,3"/>
+  <text class="note" x="445" y="175" style="font-size:11px;">(see FIG. 3 for</text>
+  <text class="note" x="445" y="189" style="font-size:11px;">deployment patterns)</text>
+  <line x1="340" y1="178" x2="248" y2="178" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- === ROW 2: API Gateway + PII Scrubbing === -->
+  <rect class="mod" x="100" y="240" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="220" y="273">API Gateway</text>
+  <text class="sub" x="220" y="292">(FastAPI REST Endpoint)</text>
+  <text class="ref" x="220" y="310">102</text>
+
+  <!-- Arrow: API Gateway -> PII Scrubbing (extended gap) -->
+  <line class="arr" x1="340" y1="265" x2="590" y2="265"/>
+  <text class="note" x="465" y="261">prompt</text>
+
+  <!-- PII Scrubbing Module (shifted right to x=590) -->
+  <rect class="mod" x="590" y="240" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="710" y="273">PII Scrubbing Module</text>
+  <text class="sub" x="710" y="292">(NER Pipeline - Local Inference)</text>
+  <text class="ref" x="710" y="310">103</text>
+
+  <!-- Arrow: PII Scrubbing -> API Gateway (return) -->
+  <line class="dash" x1="590" y1="295" x2="340" y2="295"/>
+  <text class="note" x="465" y="291">scrubbed prompt + PII mapping</text>
+
+  <!-- Arrow: API Gateway -> Rule Fetching -->
+  <line class="arr" x1="220" y1="320" x2="220" y2="410"/>
+
+  <!-- === ROW 3: Rule Fetching + Rule Store === -->
+  <rect class="mod" x="100" y="410" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="220" y="443">Rule Fetching Module</text>
+  <text class="sub" x="220" y="462">(Two-Phase: Exact + Semantic)</text>
+  <text class="ref" x="220" y="480">104</text>
+
+  <!-- Arrow: Rule Fetching -> Rule Store (extended) -->
+  <line class="arr" x1="340" y1="450" x2="590" y2="450"/>
+
+  <!-- Rule Store (cylinder, shifted right to cx=710) -->
+  <ellipse class="mod" cx="710" cy="420" rx="100" ry="16"/>
+  <rect x="610" y="420" width="200" height="60" fill="#E0E0E0" stroke="#000" stroke-width="1.5"/>
+  <ellipse cx="710" cy="480" rx="100" ry="16" fill="#E0E0E0" stroke="#000" stroke-width="1.5"/>
+  <line x1="610" y1="420" x2="610" y2="480" stroke="#000" stroke-width="1.5"/>
+  <line x1="810" y1="420" x2="810" y2="480" stroke="#000" stroke-width="1.5"/>
+  <text class="lbl" x="710" y="448">Configurable Rule Store</text>
+  <text class="ref" x="710" y="468">105</text>
+  <text class="sub" x="710" y="510">(PostgreSQL / Vector DB / YAML)</text>
+
+  <!-- Arrow: Rule Fetching -> LLM Inference -->
+  <line class="arr" x1="220" y1="490" x2="220" y2="570"/>
+
+  <!-- === ROW 4: LLM Inference + External LLM === -->
+  <rect class="mod" x="100" y="570" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="220" y="603">LLM Inference Module</text>
+  <text class="sub" x="220" y="622">(Structured Output Enforcement)</text>
+  <text class="ref" x="220" y="640">106</text>
+
+  <!-- Arrow: LLM Inference -> External LLM (extended gap) -->
+  <line class="arr" x1="340" y1="595" x2="590" y2="595"/>
+  <text class="note" x="465" y="591">[BYOK API key]</text>
+
+  <!-- External LLM Provider (shifted right to x=590) -->
+  <rect class="ext" x="590" y="570" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="710" y="603">External LLM Provider(s)</text>
+  <text class="sub" x="710" y="622">(OpenAI, Anthropic, Google, etc.)</text>
+  <text class="ref" x="710" y="640">107</text>
+
+  <!-- Arrow: External LLM -> LLM Inference (return) -->
+  <line class="dash" x1="590" y1="625" x2="340" y2="625"/>
+  <text class="note" x="465" y="621">structured JSON response</text>
+
+  <!-- Arrow: LLM Inference -> Grading Engine -->
+  <line class="arr" x1="220" y1="650" x2="220" y2="740"/>
+
+  <!-- === ROW 5: Grading Engine + Three Outcomes === -->
+  <rect class="mod" x="70" y="740" width="300" height="90" rx="8" ry="8"/>
+  <text class="lbl" x="220" y="773">Deterministic Compliance</text>
+  <text class="lbl" x="220" y="793">Grading Engine</text>
+  <text class="ref" x="220" y="818">108</text>
+
+  <!-- PASS outcome -->
+  <line class="arr" x1="370" y1="760" x2="510" y2="760"/>
+  <rect class="mod" x="510" y="730" width="230" height="60" rx="8" ry="8"/>
+  <text class="lbl" x="625" y="753">PASS</text>
+  <text class="sub" x="625" y="770">Deliver response + PII re-insert</text>
+  <text class="ref" x="625" y="785">109</text>
+
+  <!-- CONDITIONAL_PASS outcome -->
+  <line class="arr" x1="370" y1="785" x2="510" y2="820"/>
+  <rect class="mod" x="510" y="798" width="230" height="60" rx="8" ry="8"/>
+  <text class="lbl" x="625" y="821">CONDITIONAL_PASS</text>
+  <text class="sub" x="625" y="838">Deliver + append disclaimer</text>
+  <text class="ref" x="625" y="853">110</text>
+
+  <!-- HARD_BLOCK outcome -->
+  <line class="arr" x1="370" y1="810" x2="510" y2="890"/>
+  <rect class="mod" x="510" y="868" width="230" height="60" rx="8" ry="8"/>
+  <text class="lbl" x="625" y="891">HARD_BLOCK</text>
+  <text class="sub" x="625" y="908">Suppress + substitute resolution</text>
+  <text class="ref" x="625" y="923">111</text>
+
+  <!-- Response Delivery -->
+  <line class="arr" x1="740" y1="760" x2="920" y2="760"/>
+  <line x1="920" y1="760" x2="920" y2="828"/>
+  <line class="arr" x1="740" y1="828" x2="920" y2="828"/>
+  <line x1="920" y1="828" x2="920" y2="898"/>
+  <line class="dash" x1="740" y1="898" x2="920" y2="898"/>
+
+  <rect class="mod" x="960" y="785" width="220" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="1070" y="818">Response Delivery</text>
+  <text class="ref" x="1070" y="842">114</text>
+
+  <!-- Arrow: Response Delivery back up to Client -->
+  <line x1="1070" y1="785" x2="1070" y2="140" stroke="#000" stroke-width="1.5"/>
+  <line x1="1070" y1="140" x2="350" y2="140" stroke="#000" stroke-width="1.5"/>
+  <line class="arr" x1="350" y1="140" x2="340" y2="140"/>
+
+  <!-- === Audit Trail === -->
+  <line x1="220" y1="830" x2="220" y2="1000" stroke="#000" stroke-width="1.5"/>
+  <line class="arr" x1="220" y1="1000" x2="520" y2="1000"/>
+  <text class="note" x="370" y="996">log(full reasoning cycle)</text>
+
+  <!-- Audit Logging Module -->
+  <rect class="mod" x="520" y="960" width="240" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="640" y="998">Audit Logging Module</text>
+  <text class="ref" x="640" y="1020">112</text>
+
+  <!-- Arrow: Audit Logger -> Audit Store -->
+  <line class="arr" x1="760" y1="1000" x2="880" y2="1000"/>
+
+  <!-- Audit Store (cylinder) -->
+  <ellipse cx="1010" cy="970" rx="110" ry="16" fill="#E0E0E0" stroke="#000" stroke-width="1.5"/>
+  <rect x="900" y="970" width="220" height="60" fill="#E0E0E0" stroke="#000" stroke-width="1.5"/>
+  <ellipse cx="1010" cy="1030" rx="110" ry="16" fill="#E0E0E0" stroke="#000" stroke-width="1.5"/>
+  <line x1="900" y1="970" x2="900" y2="1030" stroke="#000" stroke-width="1.5"/>
+  <line x1="1120" y1="970" x2="1120" y2="1030" stroke="#000" stroke-width="1.5"/>
+  <text class="lbl" x="1010" y="1000">Immutable Audit Store</text>
+  <text class="ref" x="1010" y="1020">113</text>
+  <text class="sub" x="1010" y="1060">(PostgreSQL + SHA-256 Hash Chain)</text>
+
+  <!-- === Safe Default Response (fail-closed) === -->
+  <rect class="failbox" x="960" y="100" width="260" height="80" rx="8" ry="8"/>
+  <text class="lbl" x="1090" y="133">Safe Default Response</text>
+  <text class="sub" x="1090" y="152">(Fail-Closed Fallback)</text>
+  <text class="ref" x="1090" y="170">115</text>
+
+  <!-- Dashed fail arrows — routed along right margin to avoid overlap -->
+  <!-- From PII Scrubber (103), route right and up along margin -->
+  <polyline class="dash" points="830,270 880,270 880,180 960,148" fill="none"/>
+  <!-- From Rule Fetching (104), route right and up along margin -->
+  <polyline class="dash" points="340,430 340,395 900,395 900,185 960,155" fill="none"/>
+  <!-- From LLM Inference (106), route down-right and up along margin -->
+  <polyline class="dash" points="340,600 340,660 920,660 920,190 960,165" fill="none"/>
+  <text class="note" x="930" y="430">[any stage</text>
+  <text class="note" x="930" y="445">failure]</text>
+
+  <!-- Figure label -->
+  <text class="fig" x="700" y="1170">FIG. 1 -- System Architecture (Pipeline Flow)</text>
+</svg>

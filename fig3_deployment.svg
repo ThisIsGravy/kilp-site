@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .comp { fill: #FFFFFF; stroke: #000; stroke-width: 1.5; }
+      .kilp { fill: #E0E0E0; stroke: #000; stroke-width: 2; }
+      .lbl { font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-anchor: middle; }
+      .sub { font-family: Arial, sans-serif; font-size: 12px; text-anchor: middle; fill: #555; }
+      .ref { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; text-anchor: middle; }
+      .title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .note { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; fill: #666; font-style: italic; }
+      .arr { stroke: #000; stroke-width: 1.5; marker-end: url(#ah); }
+      .dash { stroke: #000; stroke-width: 1.5; stroke-dasharray: 6,4; marker-end: url(#ah); }
+      .fig { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .legendbox { fill: #E0E0E0; stroke: #000; stroke-width: 1; }
+      .legendcomp { fill: #FFFFFF; stroke: #000; stroke-width: 1; }
+      .legendlbl { font-family: Arial, sans-serif; font-size: 12px; text-anchor: start; }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- ============ PATTERN A: BYOK Gateway ============ -->
+  <text class="title" x="350" y="45">Pattern A: BYOK Gateway</text>
+  <text class="ref" x="350" y="70">301</text>
+
+  <!-- Client App -->
+  <rect class="comp" x="60" y="100" width="180" height="80" rx="8"/>
+  <text class="lbl" x="150" y="137">Client App</text>
+  <text class="sub" x="150" y="157">(Enterprise UI)</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="240" y1="140" x2="310" y2="140"/>
+
+  <!-- Kilp Gateway -->
+  <rect class="kilp" x="310" y="90" width="220" height="100" rx="8"/>
+  <text class="lbl" x="420" y="125">Kilp Gateway</text>
+  <text class="sub" x="420" y="145">(5-Stage Pipeline)</text>
+  <text class="sub" x="420" y="165">+ BYOK Passthrough</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="530" y1="140" x2="600" y2="140"/>
+
+  <!-- LLM API -->
+  <rect class="comp" x="600" y="100" width="180" height="80" rx="8"/>
+  <text class="lbl" x="690" y="137">LLM API</text>
+  <text class="sub" x="690" y="157">(OpenAI, etc.)</text>
+
+  <!-- Dashed arrow showing API key passthrough -->
+  <line class="dash" x1="420" y1="190" x2="690" y2="210"/>
+  <text class="note" x="550" y="225">[API key passed through, never stored]</text>
+
+  <!-- ============ PATTERN B: Sidecar / Reverse Proxy ============ -->
+  <text class="title" x="350" y="300">Pattern B: Reverse Proxy / Sidecar</text>
+  <text class="ref" x="350" y="325">302</text>
+
+  <!-- Client App -->
+  <rect class="comp" x="60" y="355" width="180" height="80" rx="8"/>
+  <text class="lbl" x="150" y="392">Client App</text>
+  <text class="sub" x="150" y="412">(Enterprise UI)</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="240" y1="395" x2="310" y2="395"/>
+
+  <!-- Existing Infrastructure -->
+  <rect class="comp" x="310" y="355" width="180" height="80" rx="8"/>
+  <text class="lbl" x="400" y="387">Existing Infra</text>
+  <text class="sub" x="400" y="407">(Gateway, Proxy)</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="490" y1="395" x2="560" y2="395"/>
+
+  <!-- Kilp Sidecar -->
+  <rect class="kilp" x="560" y="345" width="220" height="100" rx="8"/>
+  <text class="lbl" x="670" y="380">Kilp Sidecar</text>
+  <text class="sub" x="670" y="400">(Intercepts Traffic)</text>
+  <text class="sub" x="670" y="420">(5-Stage Pipeline)</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="780" y1="395" x2="850" y2="395"/>
+
+  <!-- LLM API -->
+  <rect class="comp" x="850" y="355" width="180" height="80" rx="8"/>
+  <text class="lbl" x="940" y="392">LLM API</text>
+  <text class="sub" x="940" y="412">(OpenAI, etc.)</text>
+
+  <text class="note" x="500" y="475">[Zero code changes to client application -- transparent interception]</text>
+
+  <!-- ============ PATTERN C: SDK Wrapper ============ -->
+  <text class="title" x="350" y="545">Pattern C: SDK Wrapper</text>
+  <text class="ref" x="350" y="570">303</text>
+
+  <!-- Client App with embedded SDK -->
+  <rect class="comp" x="60" y="600" width="240" height="120" rx="8"/>
+  <text class="lbl" x="180" y="637">Client App</text>
+  <text class="sub" x="180" y="657">(Enterprise UI)</text>
+
+  <!-- Embedded SDK box -->
+  <rect class="kilp" x="80" y="668" width="200" height="40" rx="4"/>
+  <text class="lbl" x="180" y="690" font-size="13">Kilp SDK (Embedded)</text>
+
+  <!-- Arrow -->
+  <line class="arr" x1="300" y1="660" x2="420" y2="660"/>
+  <text class="note" x="360" y="650">[SDK wraps LLM calls]</text>
+
+  <!-- LLM API -->
+  <rect class="comp" x="420" y="620" width="180" height="80" rx="8"/>
+  <text class="lbl" x="510" y="657">LLM API</text>
+  <text class="sub" x="510" y="677">(OpenAI, etc.)</text>
+
+  <text class="note" x="350" y="745">[Deepest integration -- richest metadata capture, application-layer interception]</text>
+
+  <!-- ============ LEGEND ============ -->
+  <rect class="kilp" x="60" y="800" width="40" height="25" rx="4"/>
+  <text class="legendlbl" x="115" y="818">= Kilp Compliance Layer (5-Stage Pipeline)</text>
+
+  <rect class="legendcomp" x="480" y="800" width="40" height="25" rx="4"/>
+  <text class="legendlbl" x="535" y="818">= Standard Component</text>
+
+  <!-- ============ Comparison table ============ -->
+  <!-- Table header -->
+  <rect x="850" y="100" width="500" height="35" fill="#E0E0E0" stroke="#000" stroke-width="1"/>
+  <text class="lbl" x="930" y="123" font-size="12">Pattern</text>
+  <text class="lbl" x="1050" y="123" font-size="12">Key Mechanism</text>
+  <text class="lbl" x="1220" y="123" font-size="12">Integration Effort</text>
+
+  <!-- Row 1 -->
+  <rect x="850" y="135" width="500" height="35" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+  <text class="sub" x="930" y="158">A: BYOK</text>
+  <text class="sub" x="1050" y="158">Change base URL</text>
+  <text class="sub" x="1220" y="158">Minimal (hours)</text>
+
+  <!-- Row 2 -->
+  <rect x="850" y="170" width="500" height="35" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <text class="sub" x="930" y="193">B: Sidecar</text>
+  <text class="sub" x="1050" y="193">Transparent intercept</text>
+  <text class="sub" x="1220" y="193">Low (config only)</text>
+
+  <!-- Row 3 -->
+  <rect x="850" y="205" width="500" height="35" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+  <text class="sub" x="930" y="228">C: SDK</text>
+  <text class="sub" x="1050" y="228">Native call wrapping</text>
+  <text class="sub" x="1220" y="228">Medium (code change)</text>
+
+  <text class="fig" x="700" y="875">FIG. 3 -- Deployment Patterns (Three Integration Architectures)</text>
+</svg>

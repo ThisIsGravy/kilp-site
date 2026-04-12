@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1200" viewBox="0 0 1400 1200">
+  <defs>
+    <style>
+      .box { fill: #F5F5F5; stroke: #000; stroke-width: 1.5; }
+      .lbl { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; text-anchor: middle; }
+      .msg { font-family: Arial, sans-serif; font-size: 12px; text-anchor: start; }
+      .note { font-family: Arial, sans-serif; font-size: 11px; fill: #666; font-style: italic; }
+      .ref { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .lifeline { stroke: #000; stroke-width: 1; stroke-dasharray: 6,4; }
+      .arr { stroke: #000; stroke-width: 1.5; marker-end: url(#ah); }
+      .ret { stroke: #000; stroke-width: 1.5; stroke-dasharray: 6,4; marker-end: url(#ah); }
+      .fig { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .legendlbl { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; text-anchor: middle; }
+      .legendsub { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- Column positions: 100, 280, 460, 640, 820, 1000, 1180 -->
+
+  <!-- Participant boxes -->
+  <rect class="box" x="30" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="100" y="60">Client App</text>
+
+  <rect class="box" x="210" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="280" y="60">API Gateway</text>
+
+  <rect class="box" x="390" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="460" y="60">PII Scrubber</text>
+
+  <rect class="box" x="570" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="640" y="60">Rule Store</text>
+
+  <rect class="box" x="750" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="820" y="60">LLM Provider</text>
+
+  <rect class="box" x="930" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="1000" y="60">Grading Engine</text>
+
+  <rect class="box" x="1110" y="30" width="140" height="50" rx="4"/>
+  <text class="lbl" x="1180" y="60">Audit Logger</text>
+
+  <text class="ref" x="1310" y="60">201</text>
+
+  <!-- Lifelines -->
+  <line class="lifeline" x1="100" y1="80" x2="100" y2="1050"/>
+  <line class="lifeline" x1="280" y1="80" x2="280" y2="1050"/>
+  <line class="lifeline" x1="460" y1="80" x2="460" y2="1050"/>
+  <line class="lifeline" x1="640" y1="80" x2="640" y2="1050"/>
+  <line class="lifeline" x1="820" y1="80" x2="820" y2="1050"/>
+  <line class="lifeline" x1="1000" y1="80" x2="1000" y2="1050"/>
+  <line class="lifeline" x1="1180" y1="80" x2="1180" y2="1050"/>
+
+  <!-- Step 1 -->
+  <line class="arr" x1="100" y1="130" x2="280" y2="130"/>
+  <text class="msg" x="120" y="122">1. submit(prompt)</text>
+  <text class="ref" x="1310" y="135">202</text>
+
+  <!-- Step 2 -->
+  <line class="arr" x1="280" y1="190" x2="460" y2="190"/>
+  <text class="msg" x="300" y="182">2. scrub(prompt)</text>
+
+  <!-- Step 3 -->
+  <line class="ret" x1="460" y1="250" x2="280" y2="250"/>
+  <text class="msg" x="300" y="242">3. scrubbed_prompt</text>
+  <text class="note" x="310" y="268">+ PII_mapping (encrypted, ephemeral)</text>
+  <text class="ref" x="1310" y="250">203</text>
+
+  <!-- Step 4 -->
+  <line class="arr" x1="280" y1="320" x2="640" y2="320"/>
+  <text class="msg" x="300" y="312">4. fetch_rules(context)</text>
+
+  <!-- Step 5 -->
+  <line class="ret" x1="640" y1="380" x2="280" y2="380"/>
+  <text class="msg" x="300" y="372">5. applicable_rules[]</text>
+  <text class="ref" x="1310" y="380">204</text>
+
+  <!-- Step 6 -->
+  <line class="arr" x1="280" y1="450" x2="820" y2="450"/>
+  <text class="msg" x="300" y="442">6. inference(scrubbed_prompt + rules)</text>
+  <text class="note" x="500" y="468">[BYOK API key passthrough]</text>
+
+  <!-- Step 7 -->
+  <line class="ret" x1="820" y1="520" x2="280" y2="520"/>
+  <text class="msg" x="300" y="512">7. structured_json_response</text>
+  <text class="ref" x="1310" y="520">205</text>
+
+  <!-- Step 8 -->
+  <line class="arr" x1="280" y1="590" x2="1000" y2="590"/>
+  <text class="msg" x="300" y="582">8. grade(response, rules)</text>
+
+  <!-- Step 9a -->
+  <line class="ret" x1="1000" y1="650" x2="280" y2="650"/>
+  <text class="msg" x="300" y="642">9a. PASS -- deliver original response</text>
+  <text class="ref" x="1310" y="650">206</text>
+
+  <!-- Step 9b -->
+  <line class="ret" x1="1000" y1="710" x2="280" y2="710"/>
+  <text class="msg" x="300" y="702">9b. CONDITIONAL_PASS -- deliver + append disclaimer</text>
+
+  <!-- Step 9c -->
+  <line class="ret" x1="1000" y1="770" x2="280" y2="770"/>
+  <text class="msg" x="300" y="762">9c. HARD_BLOCK -- suppress, substitute compliant resolution</text>
+
+  <!-- Step 10 -->
+  <line class="arr" x1="280" y1="840" x2="1180" y2="840"/>
+  <text class="msg" x="300" y="832">10. log(full_reasoning_cycle)</text>
+  <text class="ref" x="1310" y="840">207</text>
+
+  <!-- Step 11: hash chain -->
+  <rect class="box" x="1200" y="880" width="160" height="60" rx="4"/>
+  <text class="lbl" x="1280" y="905">SHA-256</text>
+  <text class="legendsub" x="1280" y="925">11. hash_chain_record</text>
+  <line class="arr" x1="1180" y1="870" x2="1200" y2="890"/>
+
+  <!-- Step 12 -->
+  <line class="ret" x1="280" y1="980" x2="100" y2="980"/>
+  <text class="msg" x="120" y="972">12. graded_response</text>
+
+  <!-- Legend -->
+  <rect x="50" y="1060" width="160" height="50" rx="4" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <text class="legendlbl" x="130" y="1082">PASS</text>
+  <text class="legendsub" x="130" y="1100">deliver original</text>
+
+  <rect x="240" y="1060" width="200" height="50" rx="4" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <text class="legendlbl" x="340" y="1082">CONDITIONAL_PASS</text>
+  <text class="legendsub" x="340" y="1100">deliver + disclaimer</text>
+
+  <rect x="470" y="1060" width="160" height="50" rx="4" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <text class="legendlbl" x="550" y="1082">HARD_BLOCK</text>
+  <text class="legendsub" x="550" y="1100">suppress + substitute</text>
+
+  <text class="fig" x="700" y="1170">FIG. 2 -- Sequence Diagram (Request Lifecycle)</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "kilp-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kilp landing page and dashboard frontend build",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/styles.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/styles.css --watch"
+  }
+}

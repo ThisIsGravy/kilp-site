@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Satoshi", "General Sans", sans-serif;
+  --font-sans: "General Sans", "Satoshi", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-deep: #1B3A5C;
+  --color-deep-light: #234B75;
+  --color-deep-dark: #132A43;
+  --color-surface: #0A0E1A;
+  --color-surface-raised: #111827;
+  --color-surface-overlay: #0D1117;
+  --color-border: #1E293B;
+  --color-border-light: #334155;
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #8694A8;
+  --color-accent-blue: #2563EB;
+  --color-accent-cyan: #06B6D4;
+  --color-accent-emerald: #10B981;
+  --color-accent-rose: #F43F5E;
+  --color-accent-amber: #F59E0B;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fade-up-d1 { animation-delay: 0.08s; }
+.fade-up-d2 { animation-delay: 0.18s; }
+.fade-up-d3 { animation-delay: 0.28s; }
+.fade-up-d4 { animation-delay: 0.40s; }
+.fade-up-d5 { animation-delay: 0.52s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes typeIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.code-line {
+  opacity: 0;
+  animation: typeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-up, .code-line, .reveal { opacity: 1 !important; transform: none !important; }
+}

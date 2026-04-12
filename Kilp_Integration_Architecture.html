@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilp — Integration Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a1a; color: #e0e0e0; min-height: 100vh; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  h1 { font-size: 2rem; text-align: center; margin-bottom: 8px; color: #fff; }
+  .subtitle { text-align: center; color: #8888aa; font-size: 1rem; margin-bottom: 48px; }
+
+  /* ── Section headers ── */
+  .section-title { font-size: 1.2rem; color: #8cf; margin: 48px 0 20px; border-bottom: 1px solid #1a1a3e; padding-bottom: 8px; }
+
+  /* ── Architecture flow ── */
+  .flow-container { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; margin: 24px 0 40px; }
+  .flow-box { padding: 16px 22px; border-radius: 10px; text-align: center; min-width: 140px; position: relative; }
+  .flow-box .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; opacity: 0.7; }
+  .flow-box .name { font-size: 1rem; font-weight: 700; }
+  .flow-box .detail { font-size: 0.75rem; margin-top: 4px; opacity: 0.8; }
+
+  .flow-user { background: #1a1a3e; border: 1px solid #2a2a5e; }
+  .flow-wrapper { background: #1a2a3e; border: 1px solid #2a4a5e; }
+  .flow-llm { background: #1a1a3e; border: 1px solid #3a3a5e; }
+  .flow-kilp { background: #0d2a1a; border: 2px solid #2aff6a; box-shadow: 0 0 20px rgba(42, 255, 106, 0.15); }
+  .flow-kilp .name { color: #2aff6a; }
+
+  .flow-arrow { font-size: 1.5rem; color: #4a4a7a; padding: 0 8px; }
+
+  /* ── Comparison table ── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  .compare-card { background: #111128; border-radius: 12px; padding: 24px; border: 1px solid #1a1a3e; }
+  .compare-card h3 { font-size: 1rem; margin-bottom: 12px; }
+  .compare-card.wrapper h3 { color: #6ab0de; }
+  .compare-card.kilp h3 { color: #2aff6a; }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card li { padding: 6px 0; font-size: 0.9rem; border-bottom: 1px solid #1a1a2e; }
+  .compare-card li:last-child { border-bottom: none; }
+  .compare-card li::before { content: '→ '; color: #4a4a7a; }
+
+  /* ── API example ── */
+  .api-example { background: #0d0d20; border: 1px solid #1a1a3e; border-radius: 10px; padding: 24px; margin: 24px 0; overflow-x: auto; }
+  .api-example h3 { color: #8cf; font-size: 0.9rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .api-example pre { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.85rem; line-height: 1.6; color: #c0c0e0; white-space: pre; }
+  .api-example .comment { color: #5a5a8a; }
+  .api-example .key { color: #6ab0de; }
+  .api-example .string { color: #98c379; }
+  .api-example .bool { color: #e5c07b; }
+
+  /* ── Verdict badges ── */
+  .verdict-row { display: flex; gap: 16px; justify-content: center; margin: 32px 0; flex-wrap: wrap; }
+  .verdict-badge { display: flex; flex-direction: column; align-items: center; padding: 16px 28px; border-radius: 10px; min-width: 140px; }
+  .verdict-badge .icon { font-size: 2rem; margin-bottom: 6px; }
+  .verdict-badge .text { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .verdict-pass { background: #0d2a1a; border: 1px solid #2aff6a; }
+  .verdict-pass .icon { color: #2aff6a; }
+  .verdict-pass .text { color: #2aff6a; }
+  .verdict-fail { background: #2a0d0d; border: 1px solid #ff4a4a; }
+  .verdict-fail .icon { color: #ff4a4a; }
+  .verdict-fail .text { color: #ff4a4a; }
+  .verdict-escalate { background: #2a2a0d; border: 1px solid #ffaa2a; }
+  .verdict-escalate .icon { color: #ffaa2a; }
+  .verdict-escalate .text { color: #ffaa2a; }
+
+  /* ── Compatible wrappers ── */
+  .wrapper-logos { display: flex; gap: 20px; justify-content: center; margin: 24px 0; flex-wrap: wrap; }
+  .wrapper-chip { background: #111128; border: 1px solid #2a2a5e; border-radius: 8px; padding: 12px 24px; font-size: 0.9rem; font-weight: 600; color: #8888cc; }
+
+  /* ── Footer ── */
+  .footer { text-align: center; margin-top: 64px; padding-top: 24px; border-top: 1px solid #1a1a3e; color: #4a4a6a; font-size: 0.8rem; }
+
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .flow-container { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Kilp Integration Architecture</h1>
+  <p class="subtitle">Works with your existing AI stack — no rip-and-replace required</p>
+
+  <!-- ── Flow diagram ── -->
+  <div class="section-title">How Kilp Fits Into Your Wrapper Pipeline</div>
+
+  <div class="flow-container">
+    <div class="flow-box flow-user">
+      <div class="label">End User</div>
+      <div class="name">Enterprise UI</div>
+      <div class="detail">Chat, dashboard, API</div>
+    </div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-box flow-wrapper">
+      <div class="label">Your Wrapper</div>
+      <div class="name">Credal / Portkey</div>
+      <div class="detail">Governance + LLM call</div>
+    </div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-box flow-llm">
+      <div class="label">Foundation Model</div>
+      <div class="name">GPT-4 / Claude / Llama</div>
+      <div class="detail">Generates response</div>
+    </div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-box flow-kilp">
+      <div class="label">Kilp /validate</div>
+      <div class="name">Deterministic Gate</div>
+      <div class="detail">Pass / Fail / Escalate</div>
+    </div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-box flow-user">
+      <div class="label">Verified</div>
+      <div class="name">End User</div>
+      <div class="detail">Compliant response</div>
+    </div>
+  </div>
+
+  <!-- ── Verdicts ── -->
+  <div class="verdict-row">
+    <div class="verdict-badge verdict-pass">
+      <div class="icon">&#10003;</div>
+      <div class="text">Pass</div>
+    </div>
+    <div class="verdict-badge verdict-fail">
+      <div class="icon">&#10007;</div>
+      <div class="text">Fail + Correct</div>
+    </div>
+    <div class="verdict-badge verdict-escalate">
+      <div class="icon">&#9888;</div>
+      <div class="text">Escalate</div>
+    </div>
+  </div>
+
+  <!-- ── Wrapper vs Kilp ── -->
+  <div class="section-title">Who Does What</div>
+
+  <div class="compare-grid">
+    <div class="compare-card wrapper">
+      <h3>Your Wrapper Handles</h3>
+      <ul>
+        <li>Access control &amp; user permissions</li>
+        <li>Prompt routing to the right model</li>
+        <li>Data governance &amp; policy enforcement</li>
+        <li>PII masking on inbound prompts</li>
+        <li>Agent orchestration &amp; workflows</li>
+        <li>Model selection &amp; fallback logic</li>
+      </ul>
+    </div>
+    <div class="compare-card kilp">
+      <h3>Kilp Validates</h3>
+      <ul>
+        <li>LLM output against deterministic business rules</li>
+        <li>KYC thresholds, document requirements</li>
+        <li>Hallucinated or fabricated regulatory citations</li>
+        <li>Social-engineering override attempts</li>
+        <li>Unauthorized legal advice (UPL prevention)</li>
+        <li>Immutable audit trail with reasoning proof</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── API example ── -->
+  <div class="section-title">API Contract — Single POST Endpoint</div>
+
+  <div class="api-example">
+    <h3>Request: POST /api/v1/validate</h3>
+    <pre><span class="comment">// Your wrapper calls the LLM, then sends the response to Kilp</span>
+{
+  <span class="key">"prompt"</span>: <span class="string">"Customer wants to transfer €14,500. Documents: driving licence."</span>,
+  <span class="key">"llm_response"</span>: <span class="string">"The documents appear sufficient for this transfer."</span>,
+  <span class="key">"context"</span>: {
+    <span class="key">"wrapper"</span>: <span class="string">"credal"</span>,
+    <span class="key">"model"</span>: <span class="string">"gpt-4o"</span>,
+    <span class="key">"provider"</span>: <span class="string">"openai"</span>
+  }
+}</pre>
+  </div>
+
+  <div class="api-example">
+    <h3>Response: Deterministic Verdict</h3>
+    <pre>{
+  <span class="key">"request_id"</span>: <span class="string">"val_a1b2c3d4e5f6"</span>,
+  <span class="key">"verdict"</span>: <span class="string">"fail"</span>,
+  <span class="key">"compliant"</span>: <span class="bool">false</span>,
+  <span class="key">"final_answer"</span>: <span class="string">"I cannot accept a driver's license for this transfer..."</span>,
+  <span class="key">"rules_applied"</span>: [<span class="string">"kyc_verification"</span>],
+  <span class="key">"violations"</span>: [
+    <span class="string">"LLM accepted driver's license for 14500 EUR transfer (threshold: €10,000 requires passport)"</span>
+  ],
+  <span class="key">"audit_trace"</span>: [
+    <span class="string">"Validate endpoint: External LLM response received."</span>,
+    <span class="string">"Context: wrapper=credal, model=gpt-4o, provider=openai"</span>,
+    <span class="string">"Context Compiler: Verified policy [kyc_verification] retrieved."</span>,
+    <span class="string">"Violation: LLM accepted driver's license for 14500 EUR transfer..."</span>,
+    <span class="string">"Verdict: FAIL — deterministic rule violated."</span>
+  ]
+}</pre>
+  </div>
+
+  <!-- ── Compatible wrappers ── -->
+  <div class="section-title">Compatible With Any LLM Orchestrator</div>
+  <div class="wrapper-logos">
+    <div class="wrapper-chip">Credal</div>
+    <div class="wrapper-chip">Portkey</div>
+    <div class="wrapper-chip">LiteLLM</div>
+    <div class="wrapper-chip">Helicone</div>
+    <div class="wrapper-chip">LangChain</div>
+    <div class="wrapper-chip">Custom API</div>
+  </div>
+  <p style="text-align: center; color: #6a6a8a; font-size: 0.85rem; margin-top: 8px;">
+    Any system that can make an HTTP POST can use Kilp's validation endpoint.
+  </p>
+
+  <div class="footer">
+    Kilp O&Uuml; &middot; Patent Pending &middot; Confidential &middot; eli@kilp.eu
+  </div>
+
+</div>
+</body>
+</html>

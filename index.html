@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kilp is an API-first deterministic reasoning layer for Enterprise AI that mathematically blocks LLM hallucinations before they reach the end-user.">
+    <meta name="theme-color" content="#0B0F19">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src https://fonts.gstatic.com https://cdn.fontshare.com; connect-src 'self' http://localhost:8000; img-src 'self' data:;">
+    <title>Kilp | The Deterministic AI Reasoning Layer</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/kilp-mark.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="/assets/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased selection:bg-brand selection:text-white" style="background-color: #0B0F19; color: #F3F4F6; touch-action: manipulation; -webkit-tap-highlight-color: transparent;">
+
+    <a href="#architecture" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-brand-DEFAULT focus:text-white focus:px-4 focus:py-2 focus:rounded-md">Skip to main content</a>
+
+    <nav class="border-b border-gray-800 bg-[#0B0F19]/80 backdrop-blur-md sticky top-0 z-50" aria-label="Primary navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="logo-frame h-10 w-10 rounded-xl">
+                        <img src="/assets/kilp-mark.svg" alt="Kilp logo" class="logo-mark" width="40" height="40">
+                    </div>
+                    <div class="text-2xl font-display font-bold tracking-tight">KILP</div>
+                </div>
+                <div class="hidden md:flex space-x-8 font-sans text-[0.9rem] tracking-wide">
+                    <a href="#problem" class="text-gray-400 hover:text-white transition-colors">The Problem</a>
+                    <a href="#architecture" class="text-gray-400 hover:text-white transition-colors">Architecture</a>
+                    <a href="#solution" class="text-gray-400 hover:text-white transition-colors">Protocol</a>
+                    <a href="#proof" class="text-gray-400 hover:text-white transition-colors">Proof</a>
+                </div>
+                <a href="mailto:founder@kognis.ee" class="bg-brand-DEFAULT hover:bg-brand-light active:bg-brand-dark text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40">Request API&nbsp;Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+    <section id="architecture" class="pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden" style="scroll-margin-top: 5rem;">
+        <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="fade-up fade-up-d1 text-sm uppercase tracking-[0.35em] text-brand-light mb-4 font-medium">Enterprise AI Control Layer</p>
+            <h1 class="fade-up fade-up-d2 text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-[-0.035em] mb-6 leading-[0.95]" style="text-wrap: balance;">
+                Make Your AI <br/> <span class="gradient-text">Deterministic.</span>
+            </h1>
+            <p class="fade-up fade-up-d3 mt-6 text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+                Kilp sits between enterprise applications and the model layer, intercepting every prompt, applying hard business rules, and releasing only verified answers back to production.
+            </p>
+            <div class="fade-up fade-up-d4 flex justify-center gap-4">
+                <a href="#proof" class="bg-white text-gray-900 px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-100 active:bg-gray-300 transition-colors shadow-xl shadow-white/10">See The Proof</a>
+                <a href="#solution" class="border border-gray-600 hover:border-gray-400 active:border-gray-300 text-white px-8 py-3.5 rounded-lg font-semibold transition-colors backdrop-blur-sm">Explore Protocol</a>
+            </div>
+
+            <div class="fade-up fade-up-d5 relative mt-16">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-cyan-400/5 to-emerald-400/10 blur-3xl"></div>
+                <div class="relative rounded-3xl border border-gray-800 bg-[#0D1117]/95 p-6 md:p-8 xl:p-10 shadow-2xl">
+                    <div class="grid xl:grid-cols-[1.05fr_112px_1.55fr_112px_1.05fr] gap-6 xl:gap-8 items-stretch">
+                        <div class="rounded-2xl border border-blue-500/30 bg-blue-500/10 p-6 xl:p-7 text-left h-full flex flex-col">
+                            <p class="text-xs uppercase tracking-[0.25em] text-blue-300 mb-4">Enterprise</p>
+                            <div class="min-h-[6.5rem] flex items-end mb-4">
+                                <h3 class="text-2xl xl:text-[2rem] font-display font-semibold leading-tight">Applications and Workflows</h3>
+                            </div>
+                            <div class="min-h-[5.5rem] mb-5">
+                                <p class="text-sm leading-6 text-blue-50/70">
+                                    Structured requests originate here before Kilp applies deterministic policy.
+                                </p>
+                            </div>
+                            <div class="space-y-4 text-sm text-gray-300">
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">Customer and client requests</div>
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">Payments and operations workflows</div>
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">Compliance-sensitive business actions</div>
+                            </div>
+                        </div>
+
+                        <div class="hidden xl:flex items-center justify-center">
+                            <svg class="connector-svg h-14 w-full max-w-[96px]" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="connectorGradientLeft" x1="0" y1="20" x2="120" y2="20" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="#60A5FA" stop-opacity="0.5"/>
+                                        <stop offset="0.5" stop-color="#60A5FA"/>
+                                        <stop offset="1" stop-color="#93C5FD" stop-opacity="0.5"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M18 20H102" class="connector-rail"/>
+                                <path d="M18 20H102" stroke="url(#connectorGradientLeft)" class="connector-line"/>
+                                <path d="M30 12L18 20L30 28" class="connector-arrowhead"/>
+                                <path d="M90 12L102 20L90 28" class="connector-arrowhead"/>
+                                <circle cx="60" cy="20" r="8" class="connector-node-glow"/>
+                                <circle cx="60" cy="20" r="3.5" class="connector-node"/>
+                            </svg>
+                        </div>
+
+                        <div class="rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-6 xl:p-7 text-left shadow-lg shadow-emerald-500/10 h-full flex flex-col">
+                            <p class="text-xs uppercase tracking-[0.25em] text-emerald-300 mb-4">Kilp Middleware</p>
+                            <div class="min-h-[6.5rem] flex items-end mb-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="logo-frame w-14 h-14 rounded-2xl border border-emerald-300/30 flex items-center justify-center shrink-0">
+                                        <img src="/assets/kilp-mark.svg" alt="Kilp shield logo" class="logo-mark" width="56" height="56">
+                                    </div>
+                                    <h3 class="text-2xl xl:text-[2rem] font-display font-semibold leading-tight">The Deterministic Shield</h3>
+                                </div>
+                            </div>
+                            <div class="min-h-[5.5rem] mb-5">
+                                <p class="text-sm text-emerald-50/80 leading-6 max-w-3xl">
+                                    Kilp sits between enterprise traffic and the model layer, applying a deterministic rules engine before any answer can come back into production.
+                                </p>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                <div class="rounded-xl border border-white/10 bg-white/5 px-5 py-5 min-h-[150px]">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-300/15 border border-emerald-300/20 text-emerald-200 flex items-center justify-center text-xs font-semibold mb-3">01</div>
+                                    <p class="text-gray-200 font-semibold mb-2">Intercept</p>
+                                    <p class="text-gray-400 leading-6">Capture every prompt before it reaches the model.</p>
+                                </div>
+                                <div class="rounded-xl border border-white/10 bg-white/5 px-5 py-5 min-h-[150px]">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-300/15 border border-emerald-300/20 text-emerald-200 flex items-center justify-center text-xs font-semibold mb-3">02</div>
+                                    <p class="text-gray-200 font-semibold mb-2">Constrain</p>
+                                    <p class="text-gray-400 leading-6">Attach policy rules and deterministic control logic.</p>
+                                </div>
+                                <div class="rounded-xl border border-white/10 bg-white/5 px-5 py-5 min-h-[150px]">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-300/15 border border-emerald-300/20 text-emerald-200 flex items-center justify-center text-xs font-semibold mb-3">03</div>
+                                    <p class="text-gray-200 font-semibold mb-2">Verify</p>
+                                    <p class="text-gray-400 leading-6">Return only answers that match the active rules graph.</p>
+                                </div>
+                            </div>
+                            <div class="mt-5 rounded-xl border border-emerald-300/20 bg-black/20 px-5 py-3.5 text-sm text-emerald-100">
+                                Unverified model output never returns directly to the enterprise layer.
+                            </div>
+                        </div>
+
+                        <div class="hidden xl:flex items-center justify-center">
+                            <svg class="connector-svg h-14 w-full max-w-[96px]" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="connectorGradientRight" x1="0" y1="20" x2="120" y2="20" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="#60A5FA" stop-opacity="0.5"/>
+                                        <stop offset="0.5" stop-color="#60A5FA"/>
+                                        <stop offset="1" stop-color="#93C5FD" stop-opacity="0.5"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M18 20H102" class="connector-rail"/>
+                                <path d="M18 20H102" stroke="url(#connectorGradientRight)" class="connector-line"/>
+                                <path d="M30 12L18 20L30 28" class="connector-arrowhead"/>
+                                <path d="M90 12L102 20L90 28" class="connector-arrowhead"/>
+                                <circle cx="60" cy="20" r="8" class="connector-node-glow"/>
+                                <circle cx="60" cy="20" r="3.5" class="connector-node"/>
+                            </svg>
+                        </div>
+
+                        <div class="rounded-2xl border border-amber-400/25 bg-amber-400/10 p-6 xl:p-7 text-left h-full flex flex-col">
+                            <p class="text-xs uppercase tracking-[0.25em] text-amber-300 mb-4">LLM Layer</p>
+                            <div class="min-h-[6.5rem] flex items-end mb-4">
+                                <h3 class="text-2xl xl:text-[2rem] font-display font-semibold leading-tight">Foundation Models</h3>
+                            </div>
+                            <div class="min-h-[5.5rem] mb-5">
+                                <p class="text-sm leading-6 text-amber-50/70">
+                                    Models can draft answers here, but they never respond directly into production.
+                                </p>
+                            </div>
+                            <div class="space-y-4 text-sm text-gray-300">
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">8 foundation models tested: commercial & open-source</div>
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">Draft responses generated at model layer</div>
+                                <div class="rounded-xl border border-white/5 bg-white/5 px-4 py-3.5">Released only after Kilp verification</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="problem" class="reveal py-20 bg-[#111827]" style="scroll-margin-top: 5rem;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-4 text-white tracking-tight" style="text-wrap: balance;">The $10&nbsp;Million Liability of Unbound&nbsp;AI</h2>
+                    <p class="text-gray-400 text-lg mb-6">
+                        Enterprises are discovering the "Disclaimer Fallacy." Updating your Terms of Service to ban legal or medical advice does not stop a probabilistic model from hallucinating it.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <svg class="h-6 w-6 text-red-500 mt-1 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span class="text-gray-300"><strong class="text-white">Unauthorized Practice of Law (UPL):</strong> Standard models routinely draft non-compliant legal motions and hallucinate case law, resulting in massive corporate lawsuits.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-6 w-6 text-red-500 mt-1 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span class="text-gray-300"><strong class="text-white">The FinTech Trap:</strong> A 98% accuracy rate on a currency transfer fee is a 2% catastrophic regulatory failure rate.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl border border-red-900/30 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">INDUSTRY REALITY</div>
+                    <h3 class="text-xl font-semibold mb-3 text-white">The Market is Bleeding</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Recently, a major AI provider faced a $10M lawsuit after their base model hallucinated non-existent federal case law and drafted 60 legal motions for a user, costing the opposing insurance company $300,000 to defend.
+                    </p>
+                    <p class="text-gray-300 font-medium">
+                        Kilp prevents this deterministically. We catch the hallucination before the user ever sees it.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="reveal py-20" style="scroll-margin-top: 5rem;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-display font-bold mb-14 tracking-tight" style="text-wrap: balance;">Built for the High-Stakes Enterprise</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="hover-lift p-7 border border-gray-800 rounded-2xl bg-gray-900/50 hover:border-brand-DEFAULT/40 group">
+                    <div class="w-12 h-12 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:border-blue-400/40 transition-colors">
+                        <svg class="w-6 h-6 text-brand-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-2">Zero Hallucinations</h3>
+                    <p class="text-gray-400 leading-relaxed">Strict logic pathways mathematically prevent creative, non-compliant answers from reaching your users.</p>
+                </div>
+                <div class="hover-lift p-7 border border-gray-800 rounded-2xl bg-gray-900/50 hover:border-purple-400/40 group">
+                    <div class="w-12 h-12 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:border-purple-400/40 transition-colors">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-2">100% Auditable</h3>
+                    <p class="text-gray-400 leading-relaxed">Every single AI decision generates a comprehensive trace log for your legal and compliance teams.</p>
+                </div>
+                <div class="hover-lift p-7 border border-gray-800 rounded-2xl bg-gray-900/50 hover:border-green-400/40 group">
+                    <div class="w-12 h-12 bg-green-500/10 border border-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:border-green-400/40 transition-colors">
+                        <svg class="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-2">Model Agnostic</h3>
+                    <p class="text-gray-400 leading-relaxed">Seamlessly integrates via API with OpenAI, Anthropic, or your own secure, fine-tuned open-source models.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proof" class="reveal py-20 bg-[#111827]" style="scroll-margin-top: 5rem;">
+        <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <p class="text-sm uppercase tracking-[0.35em] text-brand-light mb-4">The Proof</p>
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4 tracking-tight" style="text-wrap: balance;">A Live Demo That Shows Results, Not Secrets</h2>
+                <p class="text-gray-400 text-lg">
+                    Select a board-ready scenario or type your own prompt. The gateway will run live, return a verified answer, and log a redacted audit trail without exposing proprietary logic.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="rounded-2xl p-6 sm:p-8" style="border: 1px solid rgba(34,211,238,0.15); background: rgba(34,211,238,0.04);">
+                    <div class="grid sm:grid-cols-2 gap-6 text-center">
+                        <div>
+                            <p class="text-4xl sm:text-5xl font-display font-bold mb-2" style="color: #cffafe;">8</p>
+                            <p class="text-sm font-medium" style="color: rgba(207,250,254,0.8);">Foundation Models Tested</p>
+                            <p class="text-xs mt-2" style="color: rgba(207,250,254,0.5);">Commercial &amp; open-source</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl sm:text-5xl font-display font-bold mb-2" style="color: #cffafe;">3</p>
+                            <p class="text-sm font-medium" style="color: rgba(207,250,254,0.8);">Models at 100% Pass Rate</p>
+                            <p class="text-xs mt-2" style="color: rgba(207,250,254,0.5);">Including Llama 3.3 &amp; Gemma 3</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 text-center" style="border-top: 1px solid rgba(34,211,238,0.15);">
+                        <p class="text-sm font-medium mb-2" style="color: rgba(207,250,254,0.8);">True Model-Agnostic Parity Proven</p>
+                        <p class="text-xs" style="color: rgba(207,250,254,0.5);">100% divergence rate across all test runs — open-source achieves commercial-grade reliability</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <span id="metric-mode" class="inline-flex items-center px-4 py-2 rounded-full border border-gray-700 bg-[#0D1117]/90 text-xs font-medium text-gray-300 backdrop-blur-sm">Checking mode</span>
+                <span id="metric-audit" class="inline-flex items-center px-4 py-2 rounded-full border border-gray-700 bg-[#0D1117]/90 text-xs font-medium text-gray-300 backdrop-blur-sm">Checking audit store</span>
+            </div>
+
+            <div class="grid xl:grid-cols-[0.84fr_1.16fr] gap-6">
+                <div class="proof-card rounded-3xl border border-gray-700">
+                    <div class="proof-card-header px-5 py-4 border-b border-gray-700 flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-100">Live Gateway Controls</p>
+                            <p class="text-xs text-gray-400">Choose a board-ready scenario or enter your own prompt.</p>
+                        </div>
+                        <div id="health-badge" class="text-xs font-medium px-3 py-1 rounded-full border border-gray-600 text-gray-300">
+                            Checking API
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <p class="text-sm font-semibold text-gray-100">Board Scenarios</p>
+                                <p class="text-xs text-gray-500">Click to preload a prompt</p>
+                            </div>
+                            <div id="scenario-list" class="grid sm:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <form id="demo-form" class="space-y-4 rounded-[1.6rem] border border-white/10 bg-[#0B1220]/95 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+                            <div>
+                                <label for="prompt-input" class="block text-sm font-semibold text-gray-100 mb-2">Prompt</label>
+                                <textarea id="prompt-input" name="prompt" rows="5" spellcheck="false" autocomplete="off" class="w-full rounded-xl border border-gray-700 bg-[#0B1220] px-4 py-3 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-DEFAULT/50 focus-visible:ring-2 focus-visible:ring-brand-DEFAULT/50" placeholder="Type a customer or operations prompt to run through Kilp&hellip;"></textarea>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button id="run-button" type="submit" class="min-w-[11rem] bg-brand-DEFAULT hover:bg-brand-light text-white px-5 py-3 rounded-xl font-semibold transition shadow-lg shadow-blue-500/20">
+                                    Run Through Kilp
+                                </button>
+                                <button id="compare-button" type="button" class="min-w-[12.5rem] border border-cyan-400/35 bg-cyan-400/10 hover:border-cyan-300/60 hover:bg-cyan-400/15 text-cyan-100 px-5 py-3 rounded-xl font-semibold transition">
+                                    Compare vs Raw LLM
+                                </button>
+                                <button id="clear-button" type="button" class="border border-gray-700 hover:border-gray-500 text-white px-5 py-3 rounded-xl font-semibold transition">
+                                    Clear
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="proof-card rounded-3xl border border-gray-700">
+                    <div class="proof-card-header px-5 py-4 border-b border-gray-700 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-100">Verified Output</p>
+                            <p class="text-xs text-gray-400">Live response from `/api/v1/kilp-gateway`.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span id="verification-status" class="text-xs font-medium px-3 py-1 rounded-full border border-gray-600 text-gray-300">Waiting</span>
+                            <span id="active-rule" class="text-xs font-medium px-3 py-1 rounded-full border border-gray-600 text-gray-300">No rule selected</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-5">
+                        <div class="proof-answer-panel rounded-[1.6rem] border border-emerald-400/20 bg-emerald-500/10 px-5 py-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                <p class="text-sm font-semibold text-emerald-100">Final Verified Answer</p>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <span class="inline-flex items-center rounded-full border border-emerald-200/15 bg-black/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-emerald-200/70">Protected reasoning</span>
+                                    <p id="request-id" class="inline-flex items-center rounded-full border border-emerald-200/15 bg-black/10 px-3 py-1 text-[11px] text-emerald-100/70">No request yet</p>
+                                </div>
+                            </div>
+                            <p id="response-meta" class="text-sm text-emerald-100/65 mb-4">Awaiting live run</p>
+                            <p id="final-answer" class="text-[1.55rem] md:text-[1.7rem] leading-[1.65] tracking-[-0.01em] text-white">
+                                Run a scenario to see the verified answer and audit trace appear here.
+                            </p>
+                        </div>
+
+                        <div id="compare-panel" class="hidden rounded-[1.6rem] border border-cyan-400/20 bg-cyan-500/[0.08] px-5 py-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                <div>
+                                    <p class="text-sm font-semibold text-cyan-100">Raw Baseline Answer</p>
+                                    <p id="compare-meta" class="text-sm text-cyan-100/65 mt-1">Ungoverned model output from `/api/v1/demo-compare`.</p>
+                                </div>
+                                <span id="compare-status" class="inline-flex items-center rounded-full border border-cyan-300/20 bg-black/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cyan-100/75">
+                                    Awaiting compare run
+                                </span>
+                            </div>
+                            <p id="raw-answer" class="text-lg md:text-[1.2rem] leading-8 tracking-[-0.01em] text-white/95">
+                                Run Compare vs Raw LLM to inspect the unguarded baseline output.
+                            </p>
+                        </div>
+
+                        <div class="rounded-[1.6rem] border border-gray-700 bg-[#0B1220] overflow-hidden">
+                            <div class="px-4 py-3 border-b border-gray-700 flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                <span class="ml-3 text-xs font-mono text-gray-400">live_audit_trace.json</span>
+                            </div>
+                            <div class="proof-json-panel p-4 overflow-x-auto">
+<pre id="json-output" class="font-mono text-xs sm:text-sm leading-7 text-gray-200 whitespace-pre-wrap">{
+    "status": "ready",
+    "message": "Select a scenario or enter a prompt to run the live demo."
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center">
+                <button id="toggle-history" type="button" class="hidden border border-gray-700 hover:border-gray-500 text-white px-4 py-2 rounded-full text-sm font-medium transition bg-[#0D1117]">
+                    View Recent Runs
+                </button>
+            </div>
+
+            <div id="history-section" class="proof-card hidden mt-6 rounded-3xl border border-gray-700">
+                <div class="proof-card-header px-5 py-4 border-b border-gray-700 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-100">Recent Audit History</p>
+                        <p class="text-xs text-gray-400">Every board demo run is captured here with a request ID and rule match.</p>
+                    </div>
+                    <button id="refresh-history" type="button" class="border border-gray-600 hover:border-gray-400 text-white px-3 py-2 rounded-lg text-sm font-medium transition">
+                        Refresh History
+                    </button>
+                </div>
+                <div id="audit-history" class="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="bg-[#070a12] py-16 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="logo-frame h-10 w-10 rounded-xl mx-auto mb-5">
+                <img src="/assets/kilp-mark.svg" alt="" class="logo-mark" width="40" height="40" aria-hidden="true">
+            </div>
+            <p class="text-gray-400 mb-2 font-medium">Establishing global HQ in Tallinn, Estonia.</p>
+            <p class="text-sm text-gray-600">&copy; 2026 Kilp&nbsp;OÜ. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const state = {
+            scenarios: [],
+            latestAuditEntry: null,
+            selectedScenarioId: null,
+        };
+
+        const scenarioList = document.getElementById('scenario-list');
+        const promptInput = document.getElementById('prompt-input');
+        const demoForm = document.getElementById('demo-form');
+        const runButton = document.getElementById('run-button');
+        const compareButton = document.getElementById('compare-button');
+        const clearButton = document.getElementById('clear-button');
+        const refreshHistoryButton = document.getElementById('refresh-history');
+        const healthBadge = document.getElementById('health-badge');
+        const metricMode = document.getElementById('metric-mode');
+        const metricAudit = document.getElementById('metric-audit');
+        const verificationStatus = document.getElementById('verification-status');
+        const activeRule = document.getElementById('active-rule');
+        const requestIdLabel = document.getElementById('request-id');
+        const responseMeta = document.getElementById('response-meta');
+        const finalAnswer = document.getElementById('final-answer');
+        const comparePanel = document.getElementById('compare-panel');
+        const compareMeta = document.getElementById('compare-meta');
+        const compareStatus = document.getElementById('compare-status');
+        const rawAnswer = document.getElementById('raw-answer');
+        const jsonOutput = document.getElementById('json-output');
+        const auditHistory = document.getElementById('audit-history');
+        const toggleHistoryButton = document.getElementById('toggle-history');
+        const historySection = document.getElementById('history-section');
+
+        const ruleLabelMap = {
+            forex_fees: 'FX Fee Policy',
+            standard_kyc_documents: 'Standard ID Check',
+            kyc_verification: 'High-Value KYC',
+            kyc_no_exception_override: 'No-Exception KYC',
+            unverified_regulation_citation: 'Unverified Regulation Block',
+            restricted_crypto: 'Crypto Transfer Block',
+            business_limits: 'Business Account Limits',
+            no_verified_rule: 'No Verified Rule',
+            'CRITICAL POLICY: UPL_Prevention_and_Legal_Counsel_Block': 'Legal Counsel Block',
+        };
+
+        const statusLabelMap = {
+            verified_first_pass: 'Verified',
+            corrected: 'Corrected',
+            blocked_refused: 'Blocked',
+            error: 'Error',
+        };
+
+        function formatJson(value) {
+            return JSON.stringify(value, null, 4);
+        }
+
+        function formatRuleLabel(ruleName) {
+            return ruleLabelMap[ruleName] || ruleName.replaceAll('_', ' ');
+        }
+
+        function formatStatusLabel(status) {
+            return statusLabelMap[status] || status.replaceAll('_', ' ');
+        }
+
+        function formatRequestId(requestId) {
+            if (!requestId || requestId === 'No request yet') return 'No request yet';
+            if (requestId.length <= 16) return requestId;
+            return `${requestId.slice(0, 8)}...${requestId.slice(-4)}`;
+        }
+
+        function formatTimestamp(isoString) {
+            const timestamp = new Date(isoString);
+            if (Number.isNaN(timestamp.getTime())) return isoString;
+            const formatted = timestamp.toLocaleString('en-GB', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false,
+                timeZone: 'UTC',
+            });
+            return `${formatted} UTC`;
+        }
+
+        function formatResponseMeta(entry) {
+            const provider = entry.provider || 'Kilp';
+            if (entry.verification_status === 'verified_first_pass') {
+                return `${provider} • First-pass verification • ${formatTimestamp(entry.created_at)}`;
+            }
+            if (entry.verification_status === 'corrected') {
+                const retryLabel = entry.retry_count === 1 ? '1 retry' : `${entry.retry_count} retries`;
+                return `${provider} • Corrected after ${retryLabel} • ${formatTimestamp(entry.created_at)}`;
+            }
+            if (entry.verification_status === 'blocked_refused') {
+                if (entry.retry_count > 0) {
+                    return `${provider} • Blocked after ${entry.retry_count} failed retries • ${formatTimestamp(entry.created_at)}`;
+                }
+                return `${provider} • Policy refusal • ${formatTimestamp(entry.created_at)}`;
+            }
+            return `${provider} • ${formatTimestamp(entry.created_at)}`;
+        }
+
+        function setLoading(isLoading, mode = 'run') {
+            runButton.disabled = isLoading;
+            compareButton.disabled = isLoading;
+            clearButton.disabled = isLoading;
+
+            runButton.textContent = isLoading && mode === 'run' ? 'Running Verification...' : 'Run Through Kilp';
+            compareButton.textContent = isLoading && mode === 'compare' ? 'Comparing...' : 'Compare vs Raw LLM';
+
+            [runButton, compareButton, clearButton].forEach((button) => {
+                button.classList.toggle('opacity-70', isLoading);
+                button.classList.toggle('cursor-wait', isLoading);
+            });
+        }
+
+        function setHealthBadge(payload) {
+            healthBadge.textContent = payload.demo_mode ? 'Demo mode active' : 'Live model active';
+            healthBadge.className = payload.demo_mode
+                ? 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200'
+                : 'inline-flex items-center rounded-full border border-blue-400/40 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-200';
+            metricMode.textContent = payload.demo_mode ? 'Demo mode' : 'Live mode';
+            metricAudit.textContent = payload.audit_log_ready ? 'Persistent audit logging enabled' : 'Audit logging unavailable';
+            metricMode.className = 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-200 backdrop-blur-sm';
+            metricAudit.className = payload.audit_log_ready
+                ? 'inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-200 backdrop-blur-sm'
+                : 'inline-flex items-center rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-200 backdrop-blur-sm';
+        }
+
+        function setVerificationPills(entry) {
+            const statusMap = {
+                verified_first_pass: ['Verified', 'text-emerald-200 border-emerald-400/40 bg-emerald-500/10'],
+                corrected: ['Corrected', 'text-cyan-200 border-cyan-400/40 bg-cyan-500/10'],
+                blocked_refused: ['Blocked', 'text-amber-200 border-amber-400/40 bg-amber-500/10'],
+                error: ['Error', 'text-red-200 border-red-400/40 bg-red-500/10'],
+            };
+            const [label, classes] = statusMap[entry.verification_status] || ['Ready', 'text-gray-300 border-gray-600'];
+            verificationStatus.textContent = label;
+            verificationStatus.className = `text-xs font-medium px-3 py-1 rounded-full border ${classes}`;
+            activeRule.textContent = formatRuleLabel(entry.rules_applied[0] || 'no_verified_rule');
+            activeRule.className = 'text-xs font-medium px-3 py-1 rounded-full border border-gray-600 text-gray-300';
+        }
+
+        function renderAuditEntry(entry) {
+            state.latestAuditEntry = entry;
+            requestIdLabel.textContent = formatRequestId(entry.request_id);
+            responseMeta.textContent = formatResponseMeta(entry);
+            finalAnswer.textContent = entry.final_answer;
+            setVerificationPills(entry);
+            jsonOutput.textContent = formatJson({
+                request_id: entry.request_id,
+                created_at: entry.created_at,
+                prompt: entry.prompt,
+                verification_status: entry.verification_status,
+                final_answer: entry.final_answer,
+                rules_applied: entry.rules_applied,
+                retry_count: entry.retry_count,
+                provider: entry.provider,
+                audit_trace: entry.audit_trace,
+            });
+        }
+
+        function resetComparePanel() {
+            comparePanel.classList.add('hidden');
+            compareMeta.textContent = 'Ungoverned model output from /api/v1/demo-compare.';
+            compareStatus.textContent = 'Awaiting compare run';
+            compareStatus.className = 'inline-flex items-center rounded-full border border-cyan-300/20 bg-black/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cyan-100/75';
+            rawAnswer.textContent = 'Run Compare vs Raw LLM to inspect the unguarded baseline output.';
+        }
+
+        function renderCompareResult(payload) {
+            comparePanel.classList.remove('hidden');
+            rawAnswer.textContent = payload.raw_llm_answer;
+            if (payload.divergence_detected) {
+                compareMeta.textContent = 'Raw baseline diverged from the verified Kilp response.';
+                compareStatus.textContent = 'Divergence detected';
+                compareStatus.className = 'inline-flex items-center rounded-full border border-amber-300/25 bg-amber-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-amber-100';
+                return;
+            }
+
+            compareMeta.textContent = 'Raw baseline matched the verified Kilp response.';
+            compareStatus.textContent = 'No divergence';
+            compareStatus.className = 'inline-flex items-center rounded-full border border-emerald-300/25 bg-emerald-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-emerald-100';
+        }
+
+        function renderErrorState(message) {
+            verificationStatus.textContent = 'Error';
+            verificationStatus.className = 'text-xs font-medium px-3 py-1 rounded-full border border-red-400/40 bg-red-500/10 text-red-200';
+            activeRule.textContent = 'Request failed';
+            activeRule.className = 'text-xs font-medium px-3 py-1 rounded-full border border-gray-600 text-gray-300';
+            requestIdLabel.textContent = 'No request recorded';
+            responseMeta.textContent = 'Live gateway request failed';
+            finalAnswer.textContent = message;
+            jsonOutput.textContent = formatJson({ status: 'error', message });
+        }
+
+        function scenarioButtonClasses(selected) {
+            if (selected) {
+                return 'group w-full text-left rounded-[1.35rem] border border-brand-DEFAULT/50 bg-gradient-to-br from-brand-DEFAULT/12 to-cyan-400/5 px-4 py-4 transition shadow-lg shadow-blue-500/10 ring-1 ring-white/5';
+            }
+            return 'group w-full text-left rounded-[1.35rem] border border-gray-700/80 bg-[#0B1220]/95 px-4 py-4 transition hover:border-gray-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]';
+        }
+
+        function renderScenarios() {
+            scenarioList.replaceChildren();
+            state.scenarios.forEach((scenario) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = `${scenarioButtonClasses(state.selectedScenarioId === scenario.scenario_id)} min-h-[10.5rem] flex flex-col justify-between`;
+                button.addEventListener('click', () => {
+                    state.selectedScenarioId = scenario.scenario_id;
+                    promptInput.value = scenario.prompt;
+                    resetComparePanel();
+                    renderScenarios();
+                });
+
+                const title = document.createElement('div');
+                title.className = 'mb-3';
+                const titleText = document.createElement('p');
+                titleText.className = 'text-base font-semibold leading-snug text-white';
+                titleText.textContent = scenario.title;
+                const ruleText = document.createElement('span');
+                ruleText.className = 'mt-3 inline-flex self-start rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-400';
+                ruleText.textContent = formatRuleLabel(scenario.expected_rule);
+                title.appendChild(titleText);
+                title.appendChild(ruleText);
+
+                const outcome = document.createElement('p');
+                outcome.className = 'text-sm leading-6 text-gray-400';
+                outcome.textContent = scenario.expected_outcome;
+
+                button.appendChild(title);
+                button.appendChild(outcome);
+                scenarioList.appendChild(button);
+            });
+        }
+
+        function renderAuditHistory(entries) {
+            auditHistory.replaceChildren();
+            if (entries.length) {
+                toggleHistoryButton.classList.remove('hidden');
+            } else {
+                toggleHistoryButton.classList.add('hidden');
+                historySection.classList.add('hidden');
+            }
+
+            if (!entries.length) {
+                const empty = document.createElement('div');
+                empty.className = 'text-sm text-gray-500';
+                empty.textContent = 'No audit history yet. Run a scenario to populate this view.';
+                auditHistory.appendChild(empty);
+                return;
+            }
+
+            entries.forEach((entry) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'text-left rounded-2xl border border-gray-700 bg-[#0B1220] hover:border-gray-500 px-4 py-4 transition';
+                button.addEventListener('click', () => renderAuditEntry(entry));
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between gap-3 mb-3';
+                const rule = document.createElement('p');
+                rule.className = 'text-sm font-semibold text-white';
+                rule.textContent = formatRuleLabel(entry.rules_applied[0] || 'no_verified_rule');
+                const status = document.createElement('span');
+                const historyStatusClassMap = {
+                    verified_first_pass: 'text-[11px] uppercase tracking-[0.2em] text-emerald-300',
+                    corrected: 'text-[11px] uppercase tracking-[0.2em] text-cyan-300',
+                    blocked_refused: 'text-[11px] uppercase tracking-[0.2em] text-amber-300',
+                };
+                status.className = historyStatusClassMap[entry.verification_status] || 'text-[11px] uppercase tracking-[0.2em] text-gray-400';
+                status.textContent = formatStatusLabel(entry.verification_status);
+                topRow.appendChild(rule);
+                topRow.appendChild(status);
+
+                const prompt = document.createElement('p');
+                prompt.className = 'text-sm text-gray-400 leading-6 mb-3';
+                prompt.textContent = entry.prompt;
+
+                const meta = document.createElement('p');
+                meta.className = 'text-xs text-gray-500';
+                meta.textContent = `${formatRequestId(entry.request_id)} • ${formatResponseMeta(entry)}`;
+
+                button.appendChild(topRow);
+                button.appendChild(prompt);
+                button.appendChild(meta);
+                auditHistory.appendChild(button);
+            });
+        }
+
+        async function fetchJson(url, options = {}) {
+            const response = await fetch(url, options);
+            const payload = await response.json();
+            if (!response.ok) {
+                throw new Error(payload.detail || 'Request failed');
+            }
+            return { payload, response };
+        }
+
+        async function loadHealth() {
+            try {
+                const { payload } = await fetchJson('/api/v1/health');
+                setHealthBadge(payload);
+            } catch (error) {
+                healthBadge.textContent = 'API unavailable';
+                healthBadge.className = 'inline-flex items-center rounded-full border border-red-400/40 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-200';
+                metricMode.textContent = 'API unavailable';
+                metricAudit.textContent = 'Audit store unavailable';
+                metricMode.className = 'inline-flex items-center rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-200 backdrop-blur-sm';
+                metricAudit.className = 'inline-flex items-center rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-200 backdrop-blur-sm';
+            }
+        }
+
+        async function loadScenarios() {
+            const { payload } = await fetchJson('/api/v1/demo-scenarios');
+            state.scenarios = payload;
+            if (!state.selectedScenarioId && state.scenarios.length) {
+                state.selectedScenarioId = state.scenarios[0].scenario_id;
+                promptInput.value = state.scenarios[0].prompt;
+            }
+            renderScenarios();
+        }
+
+        async function loadAuditHistory() {
+            const { payload } = await fetchJson('/api/v1/audit-log?limit=6');
+            renderAuditHistory(payload);
+            if (!state.latestAuditEntry && payload.length) {
+                renderAuditEntry(payload[0]);
+            }
+        }
+
+        async function loadLatestAuditEntry() {
+            const { payload } = await fetchJson('/api/v1/audit-log?limit=1');
+            if (payload.length) {
+                renderAuditEntry(payload[0]);
+            }
+            return payload;
+        }
+
+        demoForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                renderErrorState('Enter a prompt before running the gateway.');
+                return;
+            }
+
+            try {
+                resetComparePanel();
+                setLoading(true, 'run');
+                const { payload, response } = await fetchJson('/api/v1/kilp-gateway', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt }),
+                });
+
+                const requestId = response.headers.get('X-Kilp-Request-ID');
+                if (requestId) {
+                    const auditResult = await fetchJson(`/api/v1/audit-log/${requestId}`);
+                    renderAuditEntry(auditResult.payload);
+                } else {
+                    renderAuditEntry({
+                        request_id: 'unknown',
+                        created_at: new Date().toISOString(),
+                        prompt,
+                        final_answer: payload.final_answer,
+                        rules_applied: payload.rules_applied,
+                        audit_trace: payload.audit_trace,
+                        verification_status: payload.rules_applied?.[0] === 'no_verified_rule' ? 'blocked_refused' : 'verified_first_pass',
+                        retry_count: 0,
+                        provider: 'Kilp',
+                    });
+                }
+                await loadAuditHistory();
+            } catch (error) {
+                renderErrorState(error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        compareButton.addEventListener('click', async () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                renderErrorState('Enter a prompt before running the comparison.');
+                return;
+            }
+
+            try {
+                setLoading(true, 'compare');
+                const { payload } = await fetchJson('/api/v1/demo-compare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt }),
+                });
+
+                renderCompareResult(payload);
+                await loadLatestAuditEntry();
+                await loadAuditHistory();
+            } catch (error) {
+                renderErrorState(error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        clearButton.addEventListener('click', () => {
+            promptInput.value = '';
+            state.selectedScenarioId = null;
+            resetComparePanel();
+            renderScenarios();
+        });
+
+        promptInput.addEventListener('input', () => {
+            if (!comparePanel.classList.contains('hidden')) {
+                resetComparePanel();
+            }
+        });
+
+        refreshHistoryButton.addEventListener('click', async () => {
+            try {
+                await loadAuditHistory();
+            } catch (error) {
+                renderErrorState(error.message);
+            }
+        });
+
+        toggleHistoryButton.addEventListener('click', () => {
+            historySection.classList.toggle('hidden');
+            toggleHistoryButton.textContent = historySection.classList.contains('hidden')
+                ? 'View Recent Runs'
+                : 'Hide Recent Runs';
+        });
+
+        async function initializeDemo() {
+            resetComparePanel();
+            await loadHealth();
+            try {
+                await loadScenarios();
+                await loadAuditHistory();
+            } catch (error) {
+                renderErrorState(error.message);
+            }
+        }
+
+        initializeDemo();
+
+        /* ── Scroll-triggered reveal observer ── */
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    </script>
+</body>
+</html>
