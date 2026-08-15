@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const EU_AI_ACT_DEADLINE = new Date('2026-08-02T00:00:00Z')
+const EU_AI_ACT_DEADLINE = new Date('2027-12-02T00:00:00Z')
 
 function useCountdown() {
   const [days, setDays] = useState(null)
@@ -48,7 +48,7 @@ export default function Hero() {
         {days !== null && (
           <div className="fade-up fade-up-d3 inline-flex items-center gap-3 mb-8 px-4 py-2.5 rounded-lg border border-accent-rose/30 bg-accent-rose/5">
             <span className="font-mono text-2xl font-bold text-accent-rose">{days}</span>
-            <span className="text-sm text-text-secondary">days until EU AI Act full enforcement — <span className="text-text-primary font-medium">2 Aug 2026</span></span>
+            <span className="text-sm text-text-secondary">days until EU AI Act high-risk enforcement — <span className="text-text-primary font-medium">2 Dec 2027</span></span>
           </div>
         )}
 

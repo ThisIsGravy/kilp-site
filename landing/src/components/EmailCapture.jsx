@@ -45,7 +45,7 @@ export default function EmailCapture() {
             Get Early Access
           </h2>
           <p className="mt-4 text-text-secondary text-lg">
-            5,000 free reasoning cycles. No credit card, no procurement cycle, no legal sign-off. EU AI Act enforcement begins August 2026 — there's still time to get compliant, but not much.
+            5,000 free reasoning cycles. No credit card, no procurement cycle, no legal sign-off. EU AI Act high-risk enforcement is December 2027 — 18 months disappears fast when enterprise procurement takes 6.
           </p>
         </div>
 

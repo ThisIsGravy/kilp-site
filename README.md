@@ -16,7 +16,7 @@ This repository contains only the public-facing marketing site at [kilp.eu](http
 
 ## Status
 
-Design partner program open. EU AI Act enforcement begins **August 2, 2026**.
+Design partner program open. EU AI Act high-risk enforcement: **December 2, 2027** (Omnibus deferral, May 2026).
 
 ---
 
