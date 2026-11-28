@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { apiUrl, SALES_EMAIL } from '../lib/api'
 
 const SCENARIOS = [
   {
@@ -28,6 +29,55 @@ const SCENARIOS = [
   },
 ]
 
+// Grade comes from the gateway's own "Verification Result:" audit-trace line
+// (kilp/endpoints/gateway.py). No such line → no grade is shown.
+const GRADES = {
+  PASS: {
+    color: 'text-accent-emerald',
+    subtitle: 'Validated',
+    caption: 'The answer was verified against the matched rule on the first pass.',
+  },
+  CORRECTED: {
+    color: 'text-accent-amber',
+    subtitle: 'Corrected',
+    caption: 'An LLM draft violated a rule; Kilp forced a correction and verified the corrected answer.',
+  },
+  BLOCKED: {
+    color: 'text-accent-rose',
+    subtitle: 'Blocked / refused',
+    caption: 'Kilp refused the request (fail-closed). No unverified answer was returned.',
+  },
+}
+
+function gradeFromTrace(trace) {
+  const line = (trace || []).find((t) => t.startsWith('Verification Result:')) || ''
+  if (/Blocked/i.test(line)) return 'BLOCKED'
+  if (/Corrected/i.test(line)) return 'CORRECTED'
+  if (/Verified/i.test(line)) return 'PASS'
+  return null
+}
+
+const ACCESS_MAILTO = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Kilp playground access (design partner)')}`
+
+// Honest, actionable message for a failed /api/v1/demo-compare call.
+function playgroundError(status, detail) {
+  if (status === 401 || status === 403) {
+    return {
+      message: 'The production gateway only accepts requests authenticated with a registered API key, so this browser playground can’t call it directly. Live playground access is currently limited to design partners.',
+      contact: true,
+    }
+  }
+  if (status === 404) {
+    return { message: 'The playground endpoint isn’t available on this deployment.', contact: true }
+  }
+  if (status === 429) return { message: 'Rate limit reached — please wait a minute and try again.', contact: false }
+  if (status === 402) return { message: detail || 'Monthly reasoning-cycle quota reached.', contact: false }
+  if (status === 413 || status === 422) {
+    return { message: 'That prompt couldn’t be processed — try a shorter prompt.', contact: false }
+  }
+  return { message: `The Kilp gateway returned an error (HTTP ${status}). Please try again shortly.`, contact: false }
+}
+
 const TAG_STYLES = {
   FAIL: 'bg-accent-rose/10 text-accent-rose border-accent-rose/20',
   SCRUB: 'bg-accent-amber/10 text-accent-amber border-accent-amber/20',
@@ -41,7 +91,7 @@ export default function SandboxDashboard() {
   const [selectedScenario, setSelectedScenario] = useState(null)
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null) // { message, contact }
 
   useEffect(() => {
     const stored = localStorage.getItem('kilp_sandbox')
@@ -56,39 +106,53 @@ export default function SandboxDashboard() {
     setSelectedScenario(scenario.id)
     setPrompt(scenario.prompt)
     setResult(null)
-    setError('')
+    setError(null)
   }
 
   const runPrompt = async () => {
     if (!prompt.trim()) return
     setLoading(true)
-    setError('')
+    setError(null)
     setResult(null)
 
-    try {
-      const res = await fetch('/api/v1/demo-compare', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: prompt.trim() }),
+    const url = apiUrl('/api/v1/demo-compare')
+    if (!url) {
+      setError({
+        message: 'The live playground isn’t connected on this site yet. Playground access is currently limited to design partners.',
+        contact: true,
       })
+      setLoading(false)
+      return
+    }
+
+    try {
+      let res
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: prompt.trim() }),
+        })
+      } catch {
+        setError({
+          message: import.meta.env.DEV
+            ? 'Couldn’t reach the Kilp gateway. Is the backend running on port 8000?'
+            : 'Couldn’t reach the Kilp gateway. Check your connection and try again.',
+          contact: false,
+        })
+        return
+      }
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}))
-        throw new Error(err.detail || `HTTP ${res.status}`)
+        setError(playgroundError(res.status, typeof err.detail === 'string' ? err.detail : ''))
+        return
       }
 
-      const data = await res.json()
-
-      // Fetch the audit entry for this request
-      let auditEntry = null
-      try {
-        const auditRes = await fetch('/api/v1/audit-log?limit=1')
-        if (auditRes.ok) {
-          const auditData = await auditRes.json()
-          if (auditData.length > 0) auditEntry = auditData[0]
-        }
-      } catch {
-        // Audit fetch is optional
+      const data = await res.json().catch(() => null)
+      if (!data || !data.kilp_response) {
+        setError({ message: 'The Kilp gateway returned an unexpected response.', contact: false })
+        return
       }
 
       // Update cycle count
@@ -103,10 +167,8 @@ export default function SandboxDashboard() {
         rawLlmAnswer: data.raw_llm_answer,
         kilpResponse: data.kilp_response,
         divergence: data.divergence_detected,
-        audit: auditEntry,
+        raw: data,
       })
-    } catch (err) {
-      setError(err.message || 'Failed to reach the Kilp gateway. Is the backend running on port 8000?')
     } finally {
       setLoading(false)
     }
@@ -115,8 +177,10 @@ export default function SandboxDashboard() {
   if (!sandbox) return null
 
   const cyclePercent = Math.min((sandbox.cyclesUsed / sandbox.cyclesTotal) * 100, 100)
-  const gradeLabel = result?.kilpResponse?.rules_applied?.[0] === 'no_verified_rule' ? 'BLOCKED' : 'PASS'
-  const gradeColor = gradeLabel === 'PASS' ? 'text-accent-emerald' : 'text-accent-rose'
+  const trace = result?.kilpResponse?.audit_trace || []
+  const grade = gradeFromTrace(trace)
+  const gradeMeta = grade ? GRADES[grade] : null
+  const sanitizerLines = trace.filter((t) => t.startsWith('Sanitizer:'))
 
   return (
     <div className="min-h-screen bg-surface">
@@ -205,11 +269,22 @@ export default function SandboxDashboard() {
               {loading ? 'Running through Kilp...' : 'Run Through Pipeline'}
             </button>
 
-            {error && (
-              <div className="rounded-lg border border-accent-rose/20 bg-accent-rose/5 p-4">
-                <p className="text-accent-rose text-sm">{error}</p>
-              </div>
-            )}
+            {/* Always-mounted live region so the error is announced when it appears. */}
+            <div role="alert">
+              {error && (
+                <div className="rounded-lg border border-accent-rose/20 bg-accent-rose/5 p-4 space-y-2">
+                  <p className="text-accent-rose text-sm">{error.message}</p>
+                  {error.contact && (
+                    <p className="text-text-secondary text-sm">
+                      <a href={ACCESS_MAILTO} className="font-medium text-text-primary underline underline-offset-2">
+                        Email {SALES_EMAIL}
+                      </a>{' '}
+                      to request design-partner access.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Right — Results */}
@@ -232,17 +307,24 @@ export default function SandboxDashboard() {
             {result && (
               <>
                 {/* Compliance Grade */}
-                <div className="rounded-2xl border border-border bg-surface-overlay p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono text-text-muted uppercase tracking-[0.2em]">Compliance Grade</span>
-                    <span className={`text-2xl font-display font-black ${gradeColor}`}>{gradeLabel}</span>
+                {(gradeMeta || result.divergence) && (
+                  <div className="rounded-2xl border border-border bg-surface-overlay p-6 space-y-3">
+                    {gradeMeta && (
+                      <>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-mono text-text-muted uppercase tracking-[0.2em]">Compliance Grade</span>
+                          <span className={`text-2xl font-display font-black ${gradeMeta.color}`}>{grade}</span>
+                        </div>
+                        <p className="text-text-muted text-xs">{gradeMeta.caption}</p>
+                      </>
+                    )}
+                    {result.divergence && (
+                      <p className="text-accent-amber text-xs font-mono">
+                        Divergence detected — raw LLM answer differs from Kilp's response.
+                      </p>
+                    )}
                   </div>
-                  {result.divergence && (
-                    <p className="text-accent-amber text-xs font-mono">
-                      Divergence detected — raw LLM answer differs from Kilp's validated response.
-                    </p>
-                  )}
-                </div>
+                )}
 
                 {/* Pipeline stages */}
                 <div className="space-y-3">
@@ -256,7 +338,7 @@ export default function SandboxDashboard() {
                   </PipelineStage>
 
                   {/* Scrubbed prompt (shown if different) */}
-                  {result.audit?.audit_trace?.some(t => t.toLowerCase().includes('pii') || t.toLowerCase().includes('sanitiz')) && (
+                  {sanitizerLines.length > 0 && (
                     <PipelineStage
                       num="02"
                       title="PII Scrubber"
@@ -264,9 +346,7 @@ export default function SandboxDashboard() {
                       accent="text-accent-amber"
                     >
                       <div className="font-mono text-xs text-text-muted space-y-1">
-                        {result.audit.audit_trace
-                          .filter(t => t.toLowerCase().includes('pii') || t.toLowerCase().includes('sanitiz'))
-                          .map((t, i) => <p key={i}>{t}</p>)}
+                        {sanitizerLines.map((t, i) => <p key={i}>{t}</p>)}
                       </div>
                     </PipelineStage>
                   )}
@@ -284,9 +364,9 @@ export default function SandboxDashboard() {
                   {/* Kilp validated response */}
                   <PipelineStage
                     num="04"
-                    title="Kilp Verified Answer"
-                    subtitle="Validated"
-                    accent="text-accent-emerald"
+                    title="Kilp Response"
+                    subtitle={gradeMeta ? gradeMeta.subtitle : 'Gateway output'}
+                    accent={gradeMeta ? gradeMeta.color : 'text-text-muted'}
                   >
                     <p className="font-mono text-sm text-text-primary">{result.kilpResponse?.final_answer}</p>
                     {result.kilpResponse?.rules_applied?.length > 0 && (
@@ -304,25 +384,22 @@ export default function SandboxDashboard() {
                   <PipelineStage
                     num="05"
                     title="Audit Trace"
-                    subtitle="Immutable Log"
+                    subtitle="Decision trace"
                     accent="text-deep-light"
                   >
-                    {result.audit ? (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-3 text-xs font-mono text-text-muted">
-                          <span>ID: {result.audit.request_id}</span>
-                          <span>Status: {result.audit.verification_status}</span>
-                          {result.audit.retry_count > 0 && <span>Retries: {result.audit.retry_count}</span>}
-                        </div>
-                        <div className="font-mono text-xs text-text-muted space-y-1 max-h-48 overflow-y-auto">
-                          {result.audit.audit_trace?.map((t, i) => (
-                            <p key={i} className="border-l-2 border-border pl-3 py-0.5">{t}</p>
-                          ))}
-                        </div>
+                    {trace.length > 0 ? (
+                      <div className="font-mono text-xs text-text-muted space-y-1 max-h-48 overflow-y-auto">
+                        {trace.map((t, i) => (
+                          <p key={i} className="border-l-2 border-border pl-3 py-0.5">{t}</p>
+                        ))}
                       </div>
                     ) : (
-                      <p className="font-mono text-xs text-text-muted">Audit log not available — backend may be in demo mode.</p>
+                      <p className="font-mono text-xs text-text-muted">No decision trace was returned.</p>
                     )}
+                    <p className="mt-3 text-xs text-text-muted">
+                      This is the trace returned with the response. Kilp also writes it to a hash-chained audit
+                      log; reading stored log entries requires an ADMIN or AUDITOR key, so they aren’t shown here.
+                    </p>
                   </PipelineStage>
 
                   {/* Full JSON */}
@@ -331,7 +408,7 @@ export default function SandboxDashboard() {
                       Raw JSON Response
                     </summary>
                     <pre className="px-5 pb-4 font-mono text-xs text-text-muted overflow-x-auto whitespace-pre-wrap">
-                      {JSON.stringify(result, null, 2)}
+                      {JSON.stringify(result.raw, null, 2)}
                     </pre>
                   </details>
                 </div>

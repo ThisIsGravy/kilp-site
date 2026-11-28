@@ -50,7 +50,6 @@ export default function Problem() {
                 <span className="text-3xl font-display font-black text-text-primary">ToS ≠</span>
                 <span className="text-text-muted text-sm ml-2">compliance</span>
               </div>
-              {/* TODO: Eli — if you want to name Rainbird Technologies specifically here, this is the place. Currently kept implicit as "knowledge-graph and UK/FCA-centric vendors". */}
               <p className="text-text-secondary text-sm leading-relaxed">
                 "Not financial advice" in your Terms of Service doesn't satisfy GDPR Article 22 or EU AI Act obligations. Knowledge-graph and UK/FCA-centric vendors weren't designed for EU law — and take months of consultant-led rollout to get live. Kilp is Estonia-incorporated, built EU-first, and deploys in days without a professional services engagement. DORA is live. EU AI Act high-risk enforcement hits December 2027 — the Omnibus confirmed the direction, only the date moved.
               </p>

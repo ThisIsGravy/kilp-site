@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kilp.dev/sitemap.xml
+Sitemap: https://kilp.eu/sitemap.xml

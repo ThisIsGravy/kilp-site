@@ -34,7 +34,7 @@ export default function Hero() {
   return (
     <section className="pt-28 pb-28 sm:pt-40 sm:pb-36 overflow-hidden" style={{ scrollMarginTop: '5rem' }}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="fade-up fade-up-d1 text-xs uppercase tracking-[0.25em] text-text-muted/50 mb-3 font-medium font-mono">
+        <p className="fade-up fade-up-d1 text-xs uppercase tracking-[0.25em] text-text-muted mb-3 font-medium font-mono">
           Compliance Decision Automation
         </p>
         <p className="fade-up fade-up-d1 text-sm uppercase tracking-[0.3em] text-text-muted mb-6 font-medium font-mono">

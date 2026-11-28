@@ -1,0 +1,4 @@
+project_id = "kilp-landing"
+
+[functions.waitlist-confirmation]
+verify_jwt = false

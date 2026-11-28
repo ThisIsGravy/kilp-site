@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 
+// Fallback contact so leads are never silently dropped when the backend is unset.
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'hello@kilp.eu'
+
 export default function EmailCapture() {
   const [form, setForm] = useState({ name: '', company: '', role: '', email: '' })
   const [status, setStatus] = useState('idle')
@@ -16,23 +19,49 @@ export default function EmailCapture() {
     setErrorMsg('')
 
     try {
-      if (supabase) {
-        const { error } = await supabase.from('waitlist').insert([
-          {
+      if (!supabase) {
+        // Backend not configured — do NOT fake success; fall back to email.
+        throw new Error('unconfigured')
+      }
+      const { error } = await supabase.from('waitlist').insert([
+        {
+          name: form.name,
+          company: form.company,
+          role: form.role,
+          email: form.email,
+        },
+      ])
+      if (error) throw error
+
+      supabase.functions
+        .invoke('waitlist-confirmation', {
+          body: {
             name: form.name,
             company: form.company,
             role: form.role,
             email: form.email,
           },
-        ])
-        if (error) throw error
-      }
+        })
+        .catch((fnErr) => {
+          console.error('waitlist-confirmation invoke failed', fnErr)
+        })
       setStatus('success')
     } catch (err) {
       setStatus('error')
-      setErrorMsg(err.message || 'Something went wrong. Please try again.')
+      setErrorMsg(
+        err.message === 'unconfigured'
+          ? "Our signup form is briefly unavailable. Email us and we'll add you manually:"
+          : err.message || 'Something went wrong. Please try again.'
+      )
     }
   }
+
+  const mailtoHref =
+    `mailto:${CONTACT_EMAIL}` +
+    `?subject=${encodeURIComponent('Kilp early access request')}` +
+    `&body=${encodeURIComponent(
+      `Name: ${form.name}\nCompany: ${form.company}\nRole: ${form.role}\nEmail: ${form.email}`
+    )}`
 
   return (
     <section id="waitlist" className="py-28 border-t border-border" style={{ scrollMarginTop: '5rem' }}>
@@ -128,7 +157,12 @@ export default function EmailCapture() {
             </div>
 
             {status === 'error' && (
-              <p className="text-accent-rose text-sm">{errorMsg}</p>
+              <p className="text-accent-rose text-sm">
+                {errorMsg}{' '}
+                <a href={mailtoHref} className="underline hover:text-text-primary">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
             )}
 
             <button

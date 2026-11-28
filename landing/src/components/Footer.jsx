@@ -16,7 +16,7 @@ export default function Footer() {
             <span className="text-sm font-display font-bold tracking-tight text-text-secondary">KILP</span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-text-tertiary">
+          <div className="flex items-center gap-6 text-xs text-text-muted">
             <a href="/privacy" className="hover:text-text-secondary transition-colors">Privacy Policy</a>
             <a href="/terms" className="hover:text-text-secondary transition-colors">Terms of Use</a>
             <span>&copy; 2026 Kilp O&Uuml;, Tallinn, Estonia. Patent pending. Confidential.</span>
